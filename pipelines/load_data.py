@@ -1,13 +1,18 @@
+import os
 from pathlib import Path
 
 import pandas as pd
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 RAW_DATA_DIR = BASE_DIR / "data" / "raw"
 
-DATABASE_URL = "postgresql+psycopg2://dhairyaamehta@localhost/retailpulse"
+load_dotenv(BASE_DIR / ".env")
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL environment variable is not configured.")
 
 engine = create_engine(DATABASE_URL)
 
